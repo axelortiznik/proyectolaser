@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: #0e0f0c;
+  --color-surface: #1a1c17;
+  --color-fg: #f4f0e6;
+  --color-muted: #a39e92;
+  --color-line: #34362f;
+  --color-laser: #ff3a2e;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.hud-pin,
+.focus-ring,
+.mark-in {
+  transform: translate(-50%, -50%);
+}
+
+.laser-glow {
+  box-shadow: 0 0 18px 4px color-mix(in srgb, var(--color-laser) 65%, transparent);
+}
+
+@keyframes mark-in {
+  from {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes focus-pop {
+  from {
+    transform: translate(-50%, -50%) scale(1.35);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.mark-in {
+  animation: mark-in 220ms ease-out;
+}
+
+.focus-ring {
+  animation: focus-pop 280ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-in,
+  .focus-ring {
+    animation: none;
+  }
+}
